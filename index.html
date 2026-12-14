@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>徐宓妍 | 個人簡歷</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="effects.css">
 </head>
 <body>
 
@@ -33,37 +34,39 @@
   <section id="skills" class="section">
     <h2>技能</h2>
     <div class="skill-grid">
-  <div class="skill-tile">攝影</div>
-  <div class="skill-tile">羊毛氈</div>
-  <div class="skill-tile">拼圖</div>
-</div>
+      <div class="skill-tile">攝影</div>
+      <div class="skill-tile">羊毛氈</div>
+      <div class="skill-tile">拼圖</div>
+    </div>
   </section>
 
   <!-- 時間軸 -->
   <section id="timeline" class="section">
     <h2>經歷</h2>
-   <div class="timeline">
-  <div class="tl-item">
-    <span class="tl-date">國中</span>
-    <details class="exp-card">
-      <summary>花燈社</summary>
-      <p>2022參加台北燈節比賽「雙虎遊台北」獲得甲等</p>
-    </details>
-  </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-date">國中</span>
+        <details class="exp-card">
+          <summary>花燈社</summary>
+          <p>2022參加台北燈節比賽「雙虎遊台北」獲得甲等</p>
+        </details>
+      </div>
 
-  <div class="tl-item">
-    <span class="tl-date">高中</span>
-    <details class="exp-card">
-      <summary>服務學習</summary>
-      <p>2025寒假去雲林縣安定國小參與服務學習 擔任課程組組員</p>
-    </details>
-  </div>
+      <div class="tl-item">
+        <span class="tl-date">高中</span>
+        <details class="exp-card">
+          <summary>服務學習</summary>
+          <p>2025寒假去雲林縣安定國小參與服務學習 擔任課程組組員</p>
+        </details>
+      </div>
 
-  <div class="tl-item">
-    <span class="tl-date">大一</span>
-    <details class="exp-card">
-      <summary>尚未進行...</summary>
-</div>
+      <div class="tl-item">
+        <span class="tl-date">大一</span>
+        <details class="exp-card">
+          <summary>尚未進行...</summary>
+        </details>
+      </div>
+    </div>
   </section>
 
   <!-- 作品集卡片 -->
@@ -75,23 +78,29 @@
       <a href="自主學習.pdf" target="_blank" class="card-link">
         <article class="card">
           <img src="https://placehold.co/400x220?text=Health+Data+Security" alt="健保資料庫資安問題">
-          <h3>健保資料庫資安問題</h3>
-          <p>分析 2019、2023、2025 年三起台灣醫療資安事件，並設計五層防禦方案</p>
+          <div class="card-body">
+            <h3>健保資料庫資安問題</h3>
+            <p>分析 2019、2023、2025 年三起台灣醫療資安事件，並設計五層防禦方案</p>
+          </div>
+        </article>
       </a>
 
-            <!-- 作品 2：半導體課程實作 -->
+      <!-- 作品 2：半導體課程實作 -->
       <article class="card">
         <img src="螢幕擷取畫面 2026-12-14 123206.png" alt="半導體課程電路實作">
-        <h3>光控 LED 小夜燈電路</h3>
-        <p>選修半導體課程的實作成果。學習看電路圖，並在麵包板上用光敏電阻、電晶體與電阻組成電路，控制 LED 燈串。</p>
+        <div class="card-body">
+          <h3>光控 LED 小夜燈電路</h3>
+          <p>選修半導體課程的實作成果。學習看電路圖，並在麵包板上用光敏電阻、電晶體與電阻組成電路，控制 LED 燈串。</p>
+        </div>
       </article>
 
-      <!-- 作品 3：之後再改 -->
+      <!-- 作品 3：高中生科課 -->
       <article class="card">
-        <img src="https://placehold.co/400x220?text=Project+3" alt="作品三">
-        <h3>作品名稱 3</h3>
-        <p>簡介。</p>
-        <p class="role">我的角色：負責…</p>
+        <img src="https://placehold.co/400x220?text=Clay+Sheep" alt="黏土綿羊">
+        <div class="card-body">
+          <h3>黏土綿羊</h3>
+          <p>高中生科課的手作成果，以黏土捏塑完成，並在校慶展出。</p>
+        </div>
       </article>
 
     </div>
@@ -104,5 +113,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="effects.js"></script>
 </body>
 </html>
