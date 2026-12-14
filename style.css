@@ -1,0 +1,88 @@
+/* ===== 基本設定 ===== */
+:root {                          /* CSS 變數：改顏色只要改這裡 */
+  --main: #6c5ce7;
+  --bg: #f7f7fb;
+  --text: #2d3436;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }  /* 清掉預設間距，寬度含 padding */
+
+html { scroll-behavior: smooth; }   /* 錨點平滑捲動（作業要求） */
+
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ===== 導覽列 ===== */
+.navbar {
+  position: sticky; top: 0;          /* 捲動時固定在最上方 */
+  display: flex; justify-content: center; gap: 24px;
+  background: white; padding: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  z-index: 10;
+}
+.navbar a { text-decoration: none; color: var(--text); font-weight: 500; }
+.navbar a:hover { color: var(--main); }
+
+/* ===== 個人資訊 ===== */
+.hero { text-align: center; padding: 60px 20px; }
+.avatar { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
+.hero h1 { margin-top: 16px; }
+.subtitle { color: #636e72; }
+.links { margin-top: 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.links a {
+  padding: 8px 18px; border-radius: 20px;
+  background: var(--main); color: white; text-decoration: none;
+  transition: transform .2s;         /* 過場動畫 */
+}
+.links a:hover { transform: translateY(-3px); }  /* hover 時往上浮 */
+
+/* ===== 通用區塊 ===== */
+.section { max-width: 900px; margin: 0 auto; padding: 50px 20px; }
+.section h2 {
+  margin-bottom: 24px;
+  border-left: 5px solid var(--main); padding-left: 12px;
+}
+
+/* ===== 時間軸 ===== */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {                  /* 左邊那條垂直線 */
+  content: ""; position: absolute; left: 6px; top: 0; bottom: 0;
+  width: 3px; background: var(--main);
+}
+.tl-item { position: relative; margin-bottom: 28px; }
+.tl-item::before {                   /* 線上的圓點 */
+  content: ""; position: absolute; left: -29px; top: 6px;
+  width: 15px; height: 15px; border-radius: 50%; background: var(--main);
+}
+.tl-date { color: var(--main); font-weight: 700; }
+
+/* ===== 作品集卡片：Grid 三欄 ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 三個等寬欄 */
+  gap: 20px;
+}
+.card {
+  background: white; border-radius: 12px; overflow: hidden;
+  padding-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  transition: transform .3s, box-shadow .3s;
+}
+.card:hover { transform: translateY(-8px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+.card img { width: 100%; display: block; }
+.card h3, .card p { padding: 0 16px; margin-top: 8px; }
+.role { color: var(--main); font-size: .9rem; }
+
+/* ===== 捲動出現動畫（配合 script.js） ===== */
+.fade-in { opacity: 0; transform: translateY(30px); transition: all .7s; }
+.fade-in.show { opacity: 1; transform: none; }
+
+/* ===== 手機版：寬度 < 600px ===== */
+@media (max-width: 600px) {
+  .card-grid { grid-template-columns: 1fr; }   /* 三欄變單欄 */
+  .navbar { gap: 12px; font-size: .9rem; }
+  .hero { padding: 40px 16px; }
+}
