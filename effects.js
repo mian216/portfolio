@@ -1,4 +1,4 @@
-// ===== 星星（取代雪花）=====
+// ===== 星星 =====
 (function () {
   // 使用者系統設定「減少動態效果」時，不顯示星星
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -16,7 +16,7 @@
   const stars = Array.from({ length: count }, () => ({
     x: Math.random() * w, y: Math.random() * h,
     r: Math.random() * 5 + 3,                     // 星星大小
-    speed: Math.random() * 0.5 + 0.2,             // 下落速度（比雪花慢）
+    speed: Math.random() * 0.5 + 0.2,             // 下落速度
     rot: Math.random() * Math.PI,                 // 旋轉角度
     spin: (Math.random() - 0.5) * 0.02,           // 旋轉速度
     phase: Math.random() * Math.PI * 2            // 閃爍的相位
@@ -36,7 +36,7 @@
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#d4b06a';                    // 金色，米色底上才看得清楚
+    ctx.fillStyle = '#d4b06a';                    // 金色
     ctx.shadowColor = 'rgba(212,176,106,.8)';     // 發光感
     ctx.shadowBlur = 8;
     stars.forEach(s => {
@@ -53,7 +53,7 @@
   draw();
 })();
 
-// ===== 流星鼠標拖尾 =====
+// ===== 鼠標拖尾 =====
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let last = 0;
@@ -73,4 +73,13 @@
 // ===== 點擊冒泡泡 =====
 document.addEventListener('click', (e) => {
   if (!e.target.closest('a, button, summary, .skill-tile, .card')) return;
-  for (let i = 0; i
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('span');
+    b.className = 'bubble';
+    const size = Math.random() * 18 + 8;
+    b.style.width = b.style.height = size + 'px';
+    b.style.left = e.clientX + 'px';
+    b.style.top = e.clientY + 'px';
+    b.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');   // 左右隨機
+    b.style.setProperty('--dy', -(Math.random() * 120 + 60) + 'px');  // 往上飄
+    document.body.appendChild
