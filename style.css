@@ -86,3 +86,33 @@ body {
   .navbar { gap: 12px; font-size: .9rem; }
   .hero { padding: 40px 16px; }
 }
+/* ===== 經歷：時間軸上的可點開方塊 ===== */
+.exp-card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  transition: transform .3s, box-shadow .3s;
+}
+.exp-card:hover {                          /* hover 動畫 */
+  transform: translateX(6px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+.exp-card summary {
+  cursor: pointer;                         /* 滑鼠變小手 */
+  font-weight: 700;
+  font-size: 1.1rem;
+  list-style: none;                        /* 去掉預設三角形 */
+}
+.exp-card summary::-webkit-details-marker { display: none; }
+.exp-card summary::after {                 /* 右邊加一個 + / − 提示可點 */
+  content: "+";
+  float: right;
+  color: var(--main);
+}
+.exp-card[open] summary::after { content: "−"; }   /* 展開時變成 − */
+.exp-card p {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #ccc;
+}
