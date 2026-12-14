@@ -1,10 +1,12 @@
-/* ===== 自訂鼠標 ===== */
+/* ===== 流星鼠標 ===== */
 :root {
-  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='5' fill='%238a7a5c'/%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%238a7a5c' stroke-width='1.5' stroke-opacity='.5'/%3E%3C/svg%3E");
-  --cursor-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='9' fill='%23c9a66b' fill-opacity='.85'/%3E%3Ccircle cx='14' cy='14' r='12' fill='none' stroke='%23c9a66b' stroke-width='1.5'/%3E%3C/svg%3E");
+  /* 流星游標：尾巴在左上，星頭在右下，點擊中心在星頭（24 24） */
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9a66b' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23c9a66b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 2 L22 18 L18 22 Z' fill='url(%23g)'/%3E%3Ccircle cx='22' cy='22' r='5' fill='%23fff3c4' stroke='%23c9a66b' stroke-width='1.5'/%3E%3C/svg%3E");
+  /* 滑過連結時：星頭變大、更亮 */
+  --cursor-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e0b84f' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23e0b84f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1 1 L22 15 L15 22 Z' fill='url(%23g)'/%3E%3Ccircle cx='22' cy='22' r='7' fill='%23fff8dc' stroke='%23e0b84f' stroke-width='2'/%3E%3C/svg%3E");
 }
-body { cursor: var(--cursor) 14 14, auto; }
-a, summary, .skill-tile, .card-link { cursor: var(--cursor-hover) 14 14, pointer; }
+body { cursor: var(--cursor) 24 24, auto; }
+a, summary, .skill-tile, .card-link { cursor: var(--cursor-hover) 24 24, pointer; }
 
 /* ===== 整體美化 ===== */
 .navbar { background: rgba(255,255,255,.85); backdrop-filter: blur(8px); }
@@ -25,8 +27,20 @@ a, summary, .skill-tile, .card-link { cursor: var(--cursor-hover) 14 14, pointer
 #projects .card-body p { padding: 0; margin: 0; }
 .card-tag { display: inline-block; margin-top: 14px; color: var(--main); font-weight: 700; }
 
-/* ===== 雪花畫布 ===== */
-#snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+/* ===== 星星畫布 ===== */
+#stars { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+/* ===== 流星拖尾 ===== */
+.trail {
+  position: fixed; width: 9px; height: 9px; border-radius: 50%;
+  pointer-events: none; z-index: 99;
+  background: radial-gradient(circle, #fff3c4, #c9a66b);
+  transform: translate(-50%, -50%);
+  animation: trailFade .6s ease-out forwards;
+}
+@keyframes trailFade {
+  to { transform: translate(-50%, -50%) scale(.1); opacity: 0; }
+}
 
 /* ===== 點擊泡泡 ===== */
 .bubble {
