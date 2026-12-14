@@ -134,3 +134,4 @@ body {
   transition: transform .2s;
 }
 .skill-tile:hover { transform: scale(1.08); }   /* hover 放大 */
+.card-link { text-decoration: none; color: inherit; display: block; }
