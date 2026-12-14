@@ -1,8 +1,8 @@
 /* ===== 基本設定 ===== */
 :root {                          /* CSS 變數：改顏色只要改這裡 */
-  --main: #3d4a3e;
-  --bg: #f7f7fb;
-  --text: #2d3436;
+  --main: #8a7a5c;
+  --bg:  #f3efe8;
+  --text: #4a443b;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }  /* 清掉預設間距，寬度含 padding */
@@ -31,7 +31,7 @@ body {
 .hero { text-align: center; padding: 60px 20px; }
 .avatar { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
 .hero h1 { margin-top: 16px; }
-.subtitle { color: #636e72; }
+.subtitle { color:#8b8373; }
 .links { margin-top: 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .links a {
   padding: 8px 18px; border-radius: 20px;
@@ -114,7 +114,7 @@ body {
 .exp-card p {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px dashed #ccc;
+  border-top: 1px dashed #d9d0bf	;
 }
 /* ===== 技能：方塊標籤 ===== */
 .skill-grid {
