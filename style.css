@@ -116,3 +116,14 @@ body {
   padding-top: 10px;
   border-top: 1px dashed #ccc;
 }
+/* ===== 技能：進度條 ===== */
+.skill { margin-bottom: 18px; }
+.skill-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.bar { background: #dfe6e9; border-radius: 10px; height: 14px; overflow: hidden; }
+.bar-fill {
+  height: 100%;
+  background: var(--main);
+  border-radius: 10px;
+  animation: grow 1.2s ease-out;
+}
+@keyframes grow { from { width: 0; } }
