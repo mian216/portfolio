@@ -19,7 +19,7 @@ a, summary, .skill-tile, .card-link { cursor: var(--cursor-hover) 14 14, pointer
   grid-template-columns: 340px 1fr;
   padding: 0;
 }
-#projects .card img { height: 100%; min-height: 220px; object-fit: cover; }
+#projects .card img { height: 100%; min-height: 220px; object-fit: cover; object-position: center 60%; }
 #projects .card-body { padding: 28px; align-self: center; }
 #projects .card-body h3 { padding: 0; margin: 0 0 10px; font-size: 1.3rem; }
 #projects .card-body p { padding: 0; margin: 0; }
