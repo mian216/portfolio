@@ -116,3 +116,21 @@ body {
   padding-top: 10px;
   border-top: 1px dashed #ccc;
 }
+/* ===== 技能：方塊標籤 ===== */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));  /* 依寬度自動排欄 */
+  gap: 14px;
+}
+.skill-tile {
+  aspect-ratio: 1;               /* 寬高相同，變成正方形 */
+  display: flex;
+  align-items: center;           /* 文字上下置中 */
+  justify-content: center;       /* 文字左右置中 */
+  background: var(--main);
+  color: white;
+  font-weight: 700;
+  border-radius: 14px;
+  transition: transform .2s;
+}
+.skill-tile:hover { transform: scale(1.08); }   /* hover 放大 */
