@@ -1,10 +1,10 @@
-/* ===== 五角星鼠標 ===== */
-html, body {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpolygon points='16,3 19.2,11.6 28.4,12 21.2,17.7 23.6,26.5 16,21.5 8.4,26.5 10.8,17.7 3.6,12 12.8,11.6' fill='%23e0b84f' stroke='%238a7a5c' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, auto;
+/* ===== 自訂鼠標 ===== */
+:root {
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='5' fill='%238a7a5c'/%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%238a7a5c' stroke-width='1.5' stroke-opacity='.5'/%3E%3C/svg%3E");
+  --cursor-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='9' fill='%23c9a66b' fill-opacity='.85'/%3E%3Ccircle cx='14' cy='14' r='12' fill='none' stroke='%23c9a66b' stroke-width='1.5'/%3E%3C/svg%3E");
 }
-a, summary, .skill-tile, .card-link {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpolygon points='16,3 19.2,11.6 28.4,12 21.2,17.7 23.6,26.5 16,21.5 8.4,26.5 10.8,17.7 3.6,12 12.8,11.6' fill='%23fff0a8' stroke='%23c9a66b' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, pointer;
-}
+body { cursor: var(--cursor) 14 14, auto; }
+a, summary, .skill-tile, .card-link { cursor: var(--cursor-hover) 14 14, pointer; }
 
 /* ===== 整體美化 ===== */
 .navbar { background: rgba(255,255,255,.85); backdrop-filter: blur(8px); }
@@ -25,20 +25,8 @@ a, summary, .skill-tile, .card-link {
 #projects .card-body p { padding: 0; margin: 0; }
 .card-tag { display: inline-block; margin-top: 14px; color: var(--main); font-weight: 700; }
 
-/* ===== 星星畫布 ===== */
-#stars { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
-
-/* ===== 鼠標拖尾 ===== */
-.trail {
-  position: fixed; width: 9px; height: 9px; border-radius: 50%;
-  pointer-events: none; z-index: 99;
-  background: radial-gradient(circle, #fff3c4, #c9a66b);
-  transform: translate(-50%, -50%);
-  animation: trailFade .6s ease-out forwards;
-}
-@keyframes trailFade {
-  to { transform: translate(-50%, -50%) scale(.1); opacity: 0; }
-}
+/* ===== 雪花畫布 ===== */
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 
 /* ===== 點擊泡泡 ===== */
 .bubble {
